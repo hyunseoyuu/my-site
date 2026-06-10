@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마음 쉼터 - AI 심리 상담소</title>
+    <style>
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .chat-container {
+            width: 400px;
+            height: 600px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .chat-header {
+            background-color: #a3b899;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .message {
+            max-width: 75%;
+            padding: 12px 16px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .user-message {
+            background-color: #e2ffda;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+        .bot-message {
+            background-color: #f0f0f0;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+        .chat-input-area {
+            display: flex;
+            padding: 15px;
+            background-color: #fff;
+            border-top: 1px solid #eee;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.95rem;
+        }
+        .send-btn {
+            background-color: #a3b899;
+            color: white;
+            border: none;
+            padding: 0 20px;
+            margin-left: 10px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .send-btn:hover {
+            background-color: #8fa385;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">🌿 마음 쉼터 AI 상담소</div>
+    <div class="chat-messages" id="chatMessages">
+        <div class="message bot-message">안녕하세요. 오늘 어떤 마음의 이야기를 나누고 싶으신가요? 편하게 말씀해 주세요.</div>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" id="chatInput" class="chat-input" placeholder="이곳에 고민을 적어보세요..." onkeypress="handleKeyPress(event)">
+        <button class="send-btn" onclick="sendMessage()">전송</button>
+    </div>
+</div>
+
+<script>
+    // 임시 AI 답변 리스트 (나중에 실제 AI API와 연결할 수 있습니다)
+    const aiResponses = [
+        "그랬군요. 많이 힘들었을 텐데 이야기해 주셔서 감사해요. 조금 더 구체적으로 말씀해 주실 수 있나요?",
+        "당신의 마음이 충분히 이해가 가요. 누구나 그런 상황에서는 지치고 힘들 수 있어요.",
+        "지금은 잠시 숨을 깊게 쉬고, 자신에게 쉬는 시간을 주는 건 어떨까요? 당신은 소중한 사람입니다.",
+        "마음의 짐이 무겁게 느껴질 때는 언제든 이곳에 털어놓으셔도 괜찮아요."
+    ];
+
+    function sendMessage() {
+        const input = document.getElementById('chatInput');
+        const messageText = input.value.trim();
+        
+        if (messageText === '') return;
+
+        // 사용자의 메시지 화면에 추가
+        appendMessage(messageText, 'user-message');
+        input.value = '';
+
+        // 1초 뒤에 AI 상담사의 답변 시뮬레이션
+        setTimeout(() => {
+            const randomResponse = aiResponses[Math.floor(Math.random() * aiResponses.length)];
+            appendMessage(randomResponse, 'bot-message');
+        }, 1000);
+    }
+
+    function handleKeyPress(event) {
+        if (event.key === 'Enter') {
+            sendMessage();
+        }
+    }
+
+    function appendMessage(text, className) {
+        const chatMessages = document.getElementById('chatMessages');
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${className}`;
+        messageDiv.innerText = text;
+        chatMessages.appendChild(messageDiv);
+        
+        // 스크롤을 항상 가장 아래로 이동
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
